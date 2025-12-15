@@ -7,15 +7,17 @@ import type {
   ToastActionElement,
   ToastProps,
 } from "@/components/ui/toast"
+import type { LucideIcon } from "lucide-react"
 
-const TOAST_LIMIT = 1
-const TOAST_REMOVE_DELAY = 1000000
+const TOAST_LIMIT = 3
+const TOAST_REMOVE_DELAY = 5000 // 5 seconds
 
 type ToasterToast = ToastProps & {
   id: string
   title?: React.ReactNode
   description?: React.ReactNode
   action?: ToastActionElement
+  icon?: LucideIcon
 }
 
 const actionTypes = {
@@ -163,6 +165,11 @@ function toast({ ...props }: Toast) {
       },
     },
   })
+
+  // Automatically dismiss after a timeout
+  setTimeout(() => {
+    dismiss()
+  }, TOAST_REMOVE_DELAY - 1000)
 
   return {
     id: id,

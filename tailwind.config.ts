@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['"Geist Sans"', 'sans-serif'],
+        headline: ['"Geist Sans"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -65,6 +65,16 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        "surface-raised": "hsl(var(--surface-raised))",
+        "surface-sunken": "hsl(var(--surface-sunken))",
+        "text-primary": "hsl(var(--text-primary))",
+        "text-secondary": "hsl(var(--text-secondary))",
+        "text-tertiary": "hsl(var(--text-tertiary))",
+        "divider": "hsl(var(--divider))",
+        "success": "hsl(var(--success))",
+        "warning": "hsl(var(--warning))",
+        "success-muted": "hsl(var(--success-muted))",
+        "warning-muted": "hsl(var(--warning-muted))",
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -88,11 +98,20 @@ export default {
             height: '0',
           },
         },
+        "fade-in": {
+          "from": { "opacity": "0" },
+          "to": { "opacity": "1" },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        "fade-in": "fade-in 0.3s ease-out forwards",
       },
+      boxShadow: {
+        subtle: "0 1px 2px 0 rgba(0,0,0,0.02), 0 2px 8px 0 rgba(0,0,0,0.03)",
+        card: "0 4px 16px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.1)",
+      }
     },
   },
   plugins: [require('tailwindcss-animate')],
